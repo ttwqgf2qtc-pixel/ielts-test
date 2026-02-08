@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IELTS PRODUCTION - WRITING & SPEAKING FULL</title>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/futura-pt');
+        :root { --blue: #0072bc; --dark: #333; --red: #d32f2f; --green: #28a745; }
+        body { font-family: 'Futura PT', sans-serif; margin: 0; background: #f4f4f4; display: flex; flex-direction: column; height: 100vh; }
+        
+        header { background: var(--dark); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+        .main-nav { background: #222; display: flex; flex-shrink: 0; }
+        .main-btn { border: none; padding: 15px 40px; cursor: pointer; font-family: inherit; font-weight: bold; background: #444; color: #ccc; border-right: 1px solid #555; }
+        .main-btn.active { background: var(--blue); color: white; }
+
+        main { flex: 1; overflow-y: auto; padding: 20px; }
+        .skill-section { display: none; max-width: 1200px; margin: 0 auto; }
+        .skill-section.active { display: block; }
+
+        /* WRITING FORMAT */
+        .writing-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .task-box { background: white; padding: 25px; border-radius: 8px; border: 1px solid #ddd; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .official-prompt { background: #fdfdfd; padding: 20px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 15px; font-family: 'Times New Roman', serif; font-size: 16px; }
+        .writing-area { width: 100%; height: 400px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; font-family: 'Times New Roman', serif; font-size: 16px; line-height: 1.6; resize: none; box-sizing: border-box; outline-color: var(--blue); }
+        .word-count { margin-top: 10px; font-weight: bold; color: var(--blue); }
+
+        /* SPEAKING FORMAT */
+        .speaking-container { background: white; max-width: 800px; margin: 0 auto; padding: 30px; border-radius: 15px; border-top: 10px solid var(--blue); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .cue-card { background: #eef5f9; padding: 20px; border-radius: 8px; margin: 15px 0; border-left: 5px solid var(--blue); font-size: 18px; line-height: 1.6; }
+        .timer-box { font-size: 35px; font-weight: bold; text-align: center; color: var(--red); margin: 15px 0; font-family: monospace; }
+        
+        .record-btn { background: var(--red); color: white; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; margin: 5px; transition: 0.3s; }
+        .record-btn.recording { background: #000; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0.5; } }
+        .btn-submit { background: var(--green); color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="font-weight: bold; font-size: 1.2rem;">IELTS PRODUCTION - OFFICIAL TEST</div>
+    <div id="header-timer" style="font-size: 1.5rem; color: #ffeb3b; font-weight: bold; font-family: monospace;">60:00</div>
+    <button class="btn-submit" onclick="submitWriting()">FINISH WRITING & DOWNLOAD</button>
+</header>
+
+<nav class="main-nav">
+    <button class="main-btn active" id="nav-writing" onclick="showSkill('writing')">WRITING (60m)</button>
+    <button class="main-btn" id="nav-speaking" onclick="showSkill('speaking')">SPEAKING (Part 1 & 2)</button>
+</nav>
+
+<main>
+    <section id="writing-section" class="skill-section active">
+        <div class="writing-container">
+            <div class="task-box">
+                <h2>WRITING TASK 1</h2>
+                <div class="official-prompt">
+                    <p>You should spend about 20 minutes on this task.</p>
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <img src="https://files.catbox.moe/jrg5n4.png" style="max-width: 100%; border: 1px solid #ddd;" alt="Task 1 Chart">
+                    </div>
+                    <p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+                    <p><strong>Write at least 150 words.</strong></p>
+                </div>
+                <textarea id="t1" class="writing-area" oninput="updateWC('t1','wc1')"></textarea>
+                <div class="word-count">Words: <span id="wc1">0</span></div>
+            </div>
+
+            <div class="task-box">
+                <h2>WRITING TASK 2</h2>
+                <div class="official-prompt">
+                    <p>You should spend about 40 minutes on this task.</p>
+                    <p><strong>Some people believe that it is best to work for the same organisation for one's whole life. Others think that it is better to change jobs frequently.</strong></p>
+                    <p><strong>Discuss both these views and give your own opinion.</strong></p>
+                    <p><strong>Write at least 250 words.</strong></p>
+                </div>
+                <textarea id="t2" class="writing-area" oninput="updateWC('t2','wc2')"></textarea>
+                <div class="word-count">Words: <span id="wc2">0</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="speaking-section" class="skill-section">
+        <div class="speaking-container">
+            <h3 style="color: var(--blue);">Part 1: Introduction & Interview</h3>
+            <div class="cue-card">
+                <p>1. Do you prefer to study in the morning or in the evening?</p>
+                <button class="record-btn" onclick="toggleRecord('Part1_Q1', this)">🔴 RECORD ANSWER 1</button>
+                
+                <p style="margin-top:20px;">2. What kind of places do you like to visit on vacation?</p>
+                <button class="record-btn" onclick="toggleRecord('Part1_Q2', this)">🔴 RECORD ANSWER 2</button>
+                
+                <p style="margin-top:20px;">3. Is it important to learn a foreign language?</p>
+                <button class="record-btn" onclick="toggleRecord('Part1_Q3', this)">🔴 RECORD ANSWER 3</button>
+            </div>
+
+            <h3 style="color: var(--blue); margin-top: 30px;">Part 2: Cue Card</h3>
+            <div class="cue-card">
+                <p><strong>Describe a successful small business that you know about.</strong></p>
+                <p>You should say:</p>
+                <ul>
+                    <li>what business it is</li>
+                    <li>how you know about it</li>
+                    <li>what its customers are like</li>
+                    <li>and explain why you think it is successful.</li>
+                </ul>
+            </div>
+            <div class="timer-box" id="speaking-timer">00:00</div>
+            <div style="text-align: center;">
+                <button class="record-btn" style="background:#000" id="btn-prep" onclick="startPrepPart2()">START 1M PREPARATION</button>
+                <button class="record-btn" id="btn-p2" disabled onclick="toggleRecord('Part2_CueCard', this)">🔴 RECORD PART 2 (2 MINS)</button>
+            </div>
+            <p id="rec-status" style="text-align: center; margin-top: 15px; font-weight: bold; color: var(--red);">Total Speaking Time Remaining: <span id="sp-timer-display">10:00</span></p>
+        </div>
+    </section>
+</main>
+
+<script>
+    let currentSkill = 'writing';
+    let writingSec = 60 * 60;
+    let speakingSec = 10 * 60;
+    let isSpeakingStarted = false;
+    let studentName = "";
+
+    // Timer Logic
+    setInterval(() => {
+        if (currentSkill === 'writing' && writingSec > 0) writingSec--;
+        if (currentSkill === 'speaking' && isSpeakingStarted && speakingSec > 0) {
+            speakingSec--;
+            document.getElementById('sp-timer-display').innerText = `${Math.floor(speakingSec/60)}:${(speakingSec%60).toString().padStart(2,'0')}`;
+        }
+        
+        let displaySec = (currentSkill === 'writing') ? writingSec : speakingSec;
+        let m = Math.floor(displaySec / 60);
+        let s = displaySec % 60;
+        document.getElementById('header-timer').innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }, 1000);
+
+    function showSkill(skill) {
+        currentSkill = skill;
+        document.querySelectorAll('.skill-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(skill + '-section').classList.add('active');
+        document.querySelectorAll('.main-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('nav-' + skill).classList.add('active');
+    }
+
+    function updateWC(id, wcId) {
+        let words = document.getElementById(id).value.trim().split(/\s+/).filter(w => w.length > 0).length;
+        document.getElementById(wcId).innerText = words;
+    }
+
+    // Voice Recorder & Individual Saving Logic
+    let mediaRecorder;
+    let chunks = [];
+
+    async function toggleRecord(label, btn) {
+        if (!isSpeakingStarted) isSpeakingStarted = true;
+        if (!studentName) studentName = prompt("Please enter Student Name:") || "Unknown";
+
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+            btn.innerText = "🔴 RECORD " + label.replace('_', ' ');
+            btn.classList.remove('recording');
+        } else {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = e => chunks.push(e.data);
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(chunks, { type: 'audio/webm' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `${studentName}_${label}.webm`;
+                a.click();
+                chunks = [];
+            };
+            mediaRecorder.start();
+            btn.innerText = "⬛ STOP RECORDING";
+            btn.classList.add('recording');
+        }
+    }
+
+    function startPrepPart2() {
+        if (!isSpeakingStarted) isSpeakingStarted = true;
+        let p = 60;
+        document.getElementById('btn-prep').disabled = true;
+        const itv = setInterval(() => {
+            p--;
+            document.getElementById('speaking-timer').innerText = `00:${p.toString().padStart(2,'0')}`;
+            if (p <= 0) {
+                clearInterval(itv);
+                document.getElementById('btn-p2').disabled = false;
+                alert("Preparation finished! Start recording Part 2.");
+            }
+        }, 1000);
+    }
+
+    function submitWriting() {
+        if (!studentName) studentName = prompt("Enter Student Name:") || "Student";
+        let content = `IELTS WRITING SUBMISSION\nStudent: ${studentName}\n\nTASK 1:\n${document.getElementById('t1').value}\n\nTASK 2:\n${document.getElementById('t2').value}`;
+        const blob = new Blob([content], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Writing_${studentName}.txt`;
+        a.click();
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IELTS LISTENING - COMPLETE TEST</title>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/futura-pt');
+        :root { --blue: #0072bc; --dark: #333; --green: #2e7d32; --light-yellow: #fffde7; }
+        body { font-family: 'Futura PT', sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        
+        /* Giao diện Header */
+        header { background: var(--dark); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+        .timer-display { color: #ffeb3b; font-size: 1.8rem; font-weight: bold; font-family: monospace; }
+        .sub-nav { background: #ddd; display: flex; border-bottom: 1px solid #bbb; flex-shrink: 0; }
+        .sub-btn { border: none; padding: 12px 30px; cursor: pointer; font-family: inherit; font-weight: 600; background: #ccc; border-right: 1px solid #bbb; }
+        .sub-btn.active { background: white; color: var(--blue); }
+
+        /* Nội dung chính */
+        main { flex: 1; overflow-y: auto; background: #fdfdfd; }
+        .sub-section { display: none; padding-bottom: 50px; }
+        .active-block { display: block !important; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        /* Audio & Map */
+        .audio-player-container { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #ddd; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .map-wrapper { display: flex; gap: 20px; margin-bottom: 30px; align-items: flex-start; }
+        .map-img-box { width: 45%; position: sticky; top: 20px; background: white; padding: 10px; border: 1px solid #ddd; border-radius: 8px; }
+        .map-ques-box { flex: 1; }
+
+        /* Câu hỏi & Bảng */
+        .q-block { background: white; border: 1px solid #ddd; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .map-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 14px; }
+        .map-table th, .map-table td { border: 1px solid #ccc; padding: 8px; }
+        label { cursor: pointer; display: inline-block; padding: 5px 10px; width: 95%; border-radius: 4px; transition: 0.2s; }
+        label:hover { background: #f0f7ff; }
+
+        /* Kéo & Thả */
+        .drag-container { display: flex; flex-wrap: wrap; gap: 10px; background: #f0f0f0; padding: 15px; border-radius: 8px; margin: 15px 0; border: 2px dashed #bbb; }
+        .drag-item { background: white; border: 1px solid var(--blue); padding: 8px 12px; border-radius: 4px; cursor: grab; font-size: 13px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .drop-zone { border-bottom: 2px solid var(--blue); background: var(--light-yellow); min-width: 150px; height: 32px; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin: 0 5px; border-radius: 4px; font-weight: bold; color: var(--blue); padding: 0 10px; }
+        .drop-zone.hover { background: #fff9c4; transform: scale(1.02); }
+        
+        .correct-hint { color: red; font-size: 13px; font-weight: bold; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>IELTS LISTENING - VOL 8 TEST 3</div>
+    <div class="timer-display" id="main-clock">40:00</div>
+    <button style="background: #28a745; color: white; border: none; padding: 8px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;" onclick="exportResults()">FINISH & DOWNLOAD RESULT</button>
+</header>
+
+<div class="sub-nav">
+    <button class="sub-btn active" onclick="showSub('s2')">Section 2</button>
+    <button class="sub-btn" onclick="showSub('s3')">Section 3</button>
+</div>
+
+<main>
+    <div id="s2-content" class="sub-section active-block">
+        <div class="container">
+            <div class="audio-player-container" style="border-left: 5px solid var(--blue);">
+                <p style="font-weight: bold; color: var(--blue);">🎧 TRACK 1: SECTION 2 AUDIO</p>
+                <audio controls><source src="https://files.catbox.moe/mv23ef.mp3" type="audio/mpeg"></audio>
+            </div>
+
+            <div class="map-wrapper">
+                <div class="map-img-box">
+                    <h4 style="margin:0 0 10px 0;">Bibliostack Map</h4>
+                    <img src="https://files.catbox.moe/wr0gwu.png" style="width:100%;">
+                </div>
+                <div class="map-ques-box">
+                    <div class="q-block">
+                        <h3>Questions 11–15</h3>
+                        <p>Label the map. Choose the correct letter, <strong>A–H</strong>.</p>
+                        <table class="map-table" id="map-table-body"></table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="q-block">
+                <h3>Questions 16–20: Multiple Choice</h3>
+                <p><strong>16. The Bookshop aims to:</strong></p>
+                <label><input type="radio" name="L16" value="A" class="ans-field" data-q="16"> A. sell as many books as possible.</label><br>
+                <label><input type="radio" name="L16" value="B" class="ans-field" data-q="16"> B. create an energetic environment.</label><br>
+                <label><input type="radio" name="L16" value="C" class="ans-field" data-q="16"> C. attract people to remain in the shop.</label>
+
+                <p style="margin-top:20px;"><strong>17. The café is different from others because:</strong></p>
+                <label><input type="radio" name="L17" value="A" class="ans-field" data-q="17"> A. it only serves organic food.</label><br>
+                <label><input type="radio" name="L17" value="B" class="ans-field" data-q="17"> B. its profits are used for a social purpose.</label><br>
+                <label><input type="radio" name="L17" value="C" class="ans-field" data-q="17"> C. it is run by volunteers from the community.</label>
+
+                <p style="margin-top:20px;"><strong>18. What does the speaker say about the Newspapers area?</strong></p>
+                <label><input type="radio" name="L18" value="A" class="ans-field" data-q="18"> A. It has a high volume of visitors.</label><br>
+                <label><input type="radio" name="L18" value="B" class="ans-field" data-q="18"> B. It provides a wide range of international papers.</label><br>
+                <label><input type="radio" name="L18" value="C" class="ans-field" data-q="18"> C. It is a quiet zone where talking is not allowed.</label>
+
+                <p style="margin-top:20px;"><strong>19. The seating area is designed to:</strong></p>
+                <label><input type="radio" name="L19" value="A" class="ans-field" data-q="19"> A. accommodate large groups of students.</label><br>
+                <label><input type="radio" name="L19" value="B" class="ans-field" data-q="19"> B. be flexible for different uses.</label><br>
+                <label><input type="radio" name="L19" value="C" class="ans-field" data-q="19"> C. provide comfort for long-term study.</label>
+
+                <p style="margin-top:20px;"><strong>20. The computer bench is unique because:</strong></p>
+                <label><input type="radio" name="L20" value="A" class="ans-field" data-q="20"> A. it was designed by a local artist.</label><br>
+                <label><input type="radio" name="L20" value="B" class="ans-field" data-q="20"> B. it uses recycled materials.</label><br>
+                <label><input type="radio" name="L20" value="C" class="ans-field" data-q="20"> C. it is the longest in the country.</label>
+            </div>
+        </div>
+    </div>
+
+    <div id="s3-content" class="sub-section">
+        <div class="container">
+            <div class="audio-player-container" style="border-left: 5px solid var(--green);">
+                <p style="font-weight: bold; color: var(--green);">🎧 TRACK 2: SECTION 3 AUDIO</p>
+                <audio controls><source src="https://files.catbox.moe/0k9a8w.mp3" type="audio/mpeg"></audio>
+            </div>
+
+            <div class="q-block">
+                <h3>The Just-in-Time Supply System (JIT)</h3>
+                <h3>Questions 21–24: Multiple Choice</h3>
+                
+                <p><strong>21. Ron suggests that in his presentation he should have</strong></p>
+                <label><input type="radio" name="L21" value="A" class="ans-field" data-q="21"> given credit to the originators of the JIT idea.</label><br>
+                <label><input type="radio" name="L21" value="B" class="ans-field" data-q="21"> discussed why the Japanese adopted the JIT idea.</label><br>
+                <label><input type="radio" name="L21" value="C" class="ans-field" data-q="21"> explained how supermarkets used the JIT idea.</label>
+
+                <p style="margin-top:20px;"><strong>22. The tutor says that in his presentation Ron omitted</strong></p>
+                <label><input type="radio" name="L22" value="A" class="ans-field" data-q="22"> a description of classic business theory.</label><br>
+                <label><input type="radio" name="L22" value="B" class="ans-field" data-q="22"> an introductory definition of JIT.</label><br>
+                <label><input type="radio" name="L22" value="C" class="ans-field" data-q="22"> a statement of the aims of JIT.</label>
+
+                <p style="margin-top:20px;"><strong>23. Ron says that he found his information on standardising parts from</strong></p>
+                <label><input type="radio" name="L23" value="A" class="ans-field" data-q="23"> a website.</label><br>
+                <label><input type="radio" name="L23" value="B" class="ans-field" data-q="23"> journal articles.</label><br>
+                <label><input type="radio" name="L23" value="C" class="ans-field" data-q="23"> a textbook.</label>
+
+                <p style="margin-top:20px;"><strong>24. The tutor suggests that in the service sector, JIT is</strong></p>
+                <label><input type="radio" name="L24" value="A" class="ans-field" data-q="24"> difficult to apply because of the absence of countable things.</label><br>
+                <label><input type="radio" name="L24" value="B" class="ans-field" data-q="24"> regarded by most members of staff as unfashionable.</label><br>
+                <label><input type="radio" name="L24" value="C" class="ans-field" data-q="24"> unlikely to be accepted by important clients.</label>
+            </div>
+
+            <div class="q-block">
+                <h3>Questions 25–30: Matching (Drag & Drop)</h3>
+                <p><em>What criticism is made of each of the following technical aspect? Choose SIX correct answers.</em></p>
+                
+                <div class="drag-container" id="source-items">
+                    <div class="drag-item" draggable="true" data-val="A">A too informal</div>
+                    <div class="drag-item" draggable="true" data-val="B">B too irregular</div>
+                    <div class="drag-item" draggable="true" data-val="C">C too predictable</div>
+                    <div class="drag-item" draggable="true" data-val="D">D too sudden</div>
+                    <div class="drag-item" draggable="true" data-val="E">E too technical</div>
+                    <div class="drag-item" draggable="true" data-val="F">F too unenthusiastic</div>
+                    <div class="drag-item" draggable="true" data-val="G">G too loosely related</div>
+                    <div class="drag-item" draggable="true" data-val="H">H too vague</div>
+                </div>
+
+                <div style="line-height: 2.8;">
+                    <p>25. speed of delivery: <span class="drop-zone ans-field" data-q="25">Drop here</span></p>
+                    <p>26. purpose: <span class="drop-zone ans-field" data-q="26">Drop here</span></p>
+                    <p>27. transitions: <span class="drop-zone ans-field" data-q="27">Drop here</span></p>
+                    <p>28. visuals: <span class="drop-zone ans-field" data-q="28">Drop here</span></p>
+                    <p>29. vocabulary: <span class="drop-zone ans-field" data-q="29">Drop here</span></p>
+                    <p>30. body language: <span class="drop-zone ans-field" data-q="30">Drop here</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // 1. KEY ANSWERS
+    const KEY_LIS = {
+        11: "C", 12: "F", 13: "D", 14: "A", 15: "H",
+        16: "C", 17: "B", 18: "C", 19: "A", 20: "C",
+        21: "A", 22: "B", 23: "C", 24: "A",
+        25: "B", 26: "H", 27: "D", 28: "G", 29: "E", 30: "F"
+    };
+
+    // 2. MAP TABLE GENERATOR
+    const mapItems = [{q:11,t:"seating area"},{q:12,t:"cushions"},{q:13,t:"computer bench"},{q:14,t:"café bar"},{q:15,t:"newspapers"}];
+    let mapHtml = `<tr style="background:#eee;"><th>Item</th>${["A","B","C","D","E","F","G","H"].map(l=>`<th>${l}</th>`).join('')}</tr>`;
+    mapItems.forEach(item => {
+        mapHtml += `<tr><td style="text-align:left;"><strong>${item.q}. ${item.t}</strong></td>`;
+        ["A","B","C","D","E","F","G","H"].forEach(l => {
+            mapHtml += `<td><input type="radio" name="L${item.q}" value="${l}" class="ans-field" data-q="${item.q}"></td>`;
+        });
+        mapHtml += `</tr>`;
+    });
+    document.getElementById('map-table-body').innerHTML = mapHtml;
+
+    // 3. DRAG & DROP LOGIC
+    let draggedItem = null;
+    document.querySelectorAll('.drag-item').forEach(item => {
+        item.addEventListener('dragstart', function() { draggedItem = item; });
+    });
+
+    document.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.addEventListener('dragover', e => e.preventDefault());
+        zone.addEventListener('dragenter', function() { this.classList.add('hover'); });
+        zone.addEventListener('dragleave', function() { this.classList.remove('hover'); });
+        zone.addEventListener('drop', function() {
+            this.classList.remove('hover');
+            this.innerText = draggedItem.innerText;
+            this.setAttribute('data-ans', draggedItem.getAttribute('data-val'));
+            this.style.background = "#e3f2fd";
+            this.style.border = "1px solid #0072bc";
+        });
+    });
+
+    // 4. NAVIGATION
+    function showSub(id) {
+        document.querySelectorAll('.sub-section').forEach(s => s.classList.remove('active-block'));
+        document.getElementById(id + '-content').classList.add('active-block');
+        document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+        if(window.event) window.event.currentTarget.classList.add('active');
+    }
+
+    // 5. TIMER
+    let totalSeconds = 40 * 60;
+    setInterval(() => {
+        if(totalSeconds > 0) {
+            totalSeconds--;
+            let m = Math.floor(totalSeconds / 60);
+            let s = totalSeconds % 60;
+            document.getElementById('main-clock').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+    }, 1000);
+
+    // 6. SCORE & EXPORT
+    function exportResults() {
+        let name = prompt("Student Name:");
+        if(!name) return;
+        let score = 0;
+        let report = `STUDENT: ${name}\n--- LISTENING REPORT ---\n\n`;
+        document.querySelectorAll('.correct-hint').forEach(h => h.remove());
+
+        Object.keys(KEY_LIS).forEach(qId => {
+            let correctAns = KEY_LIS[qId];
+            let userAns = "";
+            let fields = document.querySelectorAll(`[data-q="${qId}"]`);
+
+            fields.forEach(f => {
+                if(f.type === 'radio' && f.checked) userAns = f.value;
+                if(f.classList.contains('drop-zone')) userAns = f.getAttribute('data-ans');
+            });
+
+            if(userAns && userAns.toUpperCase() === correctAns.toUpperCase()) {
+                score++;
+                report += `Q${qId}: ${userAns} -> CORRECT\n`;
+            } else {
+                report += `Q${qId}: ${userAns || "None"} -> WRONG (Key: ${correctAns})\n`;
+                let hint = document.createElement('span');
+                hint.className = 'correct-hint';
+                hint.innerText = ` (Key: ${correctAns})`;
+                fields[fields.length - 1].parentNode.appendChild(hint);
+            }
+        });
+
+        alert("Final Score: " + score + "/20");
+        const blob = new Blob([report], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Listening_${name}.txt`;
+        a.click();
+    }
+</script>
+</body>
+</html>
